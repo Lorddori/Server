@@ -16,17 +16,24 @@ Benutzer angelegt
 ##SSH/ Bash
 
 sudo apt update //Aktualisiert Paketlisten
+
 sudo apt upgrade //Aktualisiert vorinstallierte Programme 
+
+
 
 #Installieren von Docker
 curl -fsSL https://get.docker.com | sh //Installieren docker 
+
 sudo usermod -aG docker $USER //Docker als User hinzugefügt damit man nicht dauerhaft sudo schreibt 
 
 #Installieren von Samba
 
 sudo apt install -y samba //Samba installieren 
+
 sudo smbpasswd -a $USER //Samba als User anlegen 
+
 sudo nano /etc/samba/smb.conf //Samba konfigurieren
+
 
 path = /home/nutzer/ordner 
 valid users = nutzer
@@ -35,13 +42,17 @@ browsable = yes
 create mask = 0664
 directory mask = 0775
 
+
 testparm //überprüfen oder die nano Konfiguration übernommen wurde 
 
 #Tailscale 
 
 curl -fsSL https://tailscale.com/install.sh | sh //Installieren von Tailsacle für ein Fernzugriff
+
 echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+
 sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+
 sudo tailscale up --advertise-routes=192.168.x.0/24 //Meldet den Server bei Tailscale an
 
 
